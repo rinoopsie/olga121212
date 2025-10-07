@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>REDWERK DEVELOPMENT LTD — Performance & Affiliate Marketing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Tailwind CSS via CDN with custom config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#09d9ba',
+              light: '#5ae3d1',
+              dark: '#00100d'
+            },
+            accent: '#7aa2ff',
+            dark: {
+              bg: '#0b0c10',
+              bg2: '#111217',
+              card: '#14161d',
+              border: '#242733'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+    
+    /* Custom additions to complement Tailwind */
+    .gradient-bg {
+      background: linear-gradient(180deg, #0b0c10, #111217);
+    }
+    
+    .glass-effect {
+      backdrop-filter: saturate(140%) blur(8px);
+      background: rgba(11, 12, 16, 0.7);
+    }
+    
+    .shadow-brand {
+      box-shadow: 0 6px 18px rgba(9, 217, 186, 0.25);
+    }
+    
+    .shadow-brand-lg {
+      box-shadow: 0 10px 26px rgba(9, 217, 186, 0.35);
+    }
+  </style>
+</head>
+<body class="gradient-bg text-gray-100 font-sans min-h-screen">
+  <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-brand focus:text-brand-dark focus:px-4 focus:py-2 focus:rounded-lg" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 glass-effect border-b border-dark-border">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between min-h-16">
+      <a href="/" class="flex items-center" aria-label="REDWERK home">
+        <div class="w-36 h-8 bg-gradient-to-r from-brand to-brand-light rounded flex items-center justify-center font-bold text-brand-dark">
+          REDWERK
+        </div>
+      </a>
+      
+      <nav class="hidden lg:flex items-center gap-2 ml-auto" aria-label="Primary">
+        <a href="#advertisers" class="px-3 py-2 rounded-lg hover:bg-white/5 transition">Advertisers</a>
+        <a href="#publishers" class="px-3 py-2 rounded-lg hover:bg-white/5 transition">Publishers</a>
+        <a href="#brands" class="px-3 py-2 rounded-lg hover:bg-white/5 transition">Brands</a>
+        <a href="#features" class="px-3 py-2 rounded-lg hover:bg-white/5 transition">Why Us</a>
+        <a href="#verticals" class="px-3 py-2 rounded-lg hover:bg-white/5 transition">Verticals</a>
+        <a href="#contact" class="ml-2 px-5 py-2.5 bg-brand text-brand-dark rounded-xl font-semibold hover:shadow-brand-lg transition-all hover:-translate-y-0.5">
+          Start
+        </a>
+      </nav>
+      
+      <button class="lg:hidden ml-4 px-3 py-2 border border-dark-border rounded-lg" id="nav-toggle" aria-label="Open menu">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile drawer (drilldown) -->
+  <div id="mobile-overlay" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <nav id="mobile-drawer"
+         class="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-dark-bg2 border-l border-dark-border
+                p-5 overflow-y-auto translate-x-full transition-transform duration-300">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-sm uppercase tracking-wide text-gray-400">Menu</span>
+        <button id="mobile-close" class="px-3 py-2 rounded-lg border border-dark-border" aria-label="Close menu">Close</button>
+      </div>
+
+      <ul class="space-y-2">
+        <li><a href="#advertisers" class="block px-3 py-2 rounded-lg hover:bg-white/5">Advertisers</a></li>
+        <li><a href="#publishers"  class="block px-3 py-2 rounded-lg hover:bg-white/5">Publishers</a></li>
+        <li><a href="#brands"      class="block px-3 py-2 rounded-lg hover:bg-white/5">Brands</a></li>
+        <li><a href="#features"    class="block px-3 py-2 rounded-lg hover:bg-white/5">Why Us</a></li>
+        <li><a href="#verticals"   class="block px-3 py-2 rounded-lg hover:bg-white/5">Verticals</a></li>
+        <li class="pt-2">
+          <a href="#contact"
+             class="block text-center px-4 py-2.5 bg-brand text-brand-dark rounded-xl font-semibold shadow-brand hover:shadow-brand-lg">
+            Start
+          </a>
+        </li>
+      </ul>
+
+      <!-- Drilldown example -->
+      <div class="mt-6">
+        <button data-dd-toggle="adv"
+                class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/5">
+          <span class="font-semibold">Advertisers — details</span>
+          <svg class="w-4 h-4 rotate-0 transition-transform" data-dd-icon="adv" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+        <div data-dd-panel="adv" class="hidden pl-3 mt-2 space-y-1">
+          <a href="#advertisers" class="block px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400">Payout models</a>
+          <a href="#advertisers" class="block px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400">Brand safety</a>
+          <a href="#advertisers" class="block px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400">Anti-fraud</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main" class="-outline-none">
+    <!-- Hero -->
+    <section class="py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="space-y-6">
+            <h1 class="text-4xl lg:text-5xl font-bold leading-tight">
+              Performance & Affiliate Marketing <span class="text-brand">without the noise</span>
+            </h1>
+            <p class="text-lg text-gray-400 max-w-2xl">
+              Acquire users and revenue with <strong class="text-white">CPA/CPL/CPI</strong> models, enterprise-grade <strong class="text-white">anti-fraud</strong>, and <strong class="text-white">brand-safety</strong>—built for Advertisers, Publishers, and Brands.
+            </p>
+            
+            <div class="flex flex-wrap gap-3">
+              <a href="#contact" class="px-6 py-3 bg-brand text-brand-dark rounded-xl font-semibold shadow-brand hover:shadow-brand-lg transition-all hover:-translate-y-0.5">
+                Start as Advertiser
+              </a>
+              <a href="#contact" class="px-6 py-3 bg-dark-card border border-dark-border rounded-xl font-semibold hover:bg-dark-card/80 transition">
+                Start as Publisher
+              </a>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-dark-border rounded-full text-sm text-gray-400">
+                <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                KYC/KYB verified
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-dark-border rounded-full text-sm text-gray-400">
+                <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                SLA-backed uptime
+              </span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-dark-border rounded-full text-sm text-gray-400">
+                <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                GDPR compliant
+              </span>
+            </div>
+          </div>
+          
+          <div class="flex justify-center lg:justify-end">
+            <div class="w-full max-w-lg aspect-video bg-gradient-to-br from-brand/10 to-accent/10 rounded-2xl border border-dark-border shadow-2xl flex items-center justify-center">
+              <svg class="w-20 h-20 text-brand/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a 2 2 0 002-2m0 0V5a2 2 0 012-2h2a 2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advertisers -->
+    <section class="py-16 bg-white/[0.02]" id="advertisers">
+      <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-3">For Advertisers</h2>
+        <p class="text-gray-400 mb-12 max-w-2xl">Scale acquisition with predictable economics and total creative control.</p>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-6 bg-dark-card border border-dark-border rounded-2xl shadow-xl">
+            <h3 class="text-xl font-bold mb-3">Proven payout models</h3>
+            <p class="text-gray-400">Flexible CPA, CPL, and CPI aligned to your north-star metrics.</p>
+          </div>
+          <div class="p-6 bg-dark-card border border-dark-border rounded-2xl shadow-xl">
+            <h3 class="text-xl font-bold mb-3">Brand-safety by default</h3>
+            <p class="text-gray-400">Allow/deny lists, pre-bid checks, and real-time page-level screening protect your brand.</p>
+          </div>
+          <div class="p-6 bg-dark-card border border-dark-border rounded-2xl shadow-xl">
+            <h3 class="text-xl font-bold mb-3">Anti-fraud</h3>
+            <p class="text-gray-400">Device fingerprinting, click-spam detection, post-install quality scoring, and anomaly alerts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publishers -->
+    <section class="py-16" id="publishers">
+      <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-3">For Publishers</h2>
+        <p class="text-gray-400 mb-12 max-w-2xl">Monetise responsibly with clear rules and fast payouts.</p>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-6 bg-dark-card border border-dark-border rounded-2xl shadow-xl">
+            <h3 class="text-xl font-bold mb-3">Quality policy</h3>
+            <p class="text-gray-400">No misleading flows, forced clicks, or cloaking. Respect user intent, accessibility, and regional rules.</p>
+          </div>
+          <div class="p-6 bg-dark-card border border-dark-border rounded-2xl shadow-xl">
+            <h3 class="text-xl font-bold mb-3">Top offers</h3>
+            <p class="text-gray-400">Hand-curated, non-gaming verticals with transparent EPCs and creatives approved for each channel.</p>
+          </div>
+          <div class="p-6 bg-dark-card border border-dark-border rounded-2xl shadow-xl">
+            <h3 class="text-xl font-bold mb-3">Payouts</h3>
+            <p class="text-gray-400">Net-7/Net-14 with wire/SEPA. Detailed statements and self-serve tax docs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verticals -->
+    <section class="py-16 bg-white/[0.02]" id="verticals">
+      <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-3">Verticals</h2>
+        <p class="text-gray-400 mb-8 max-w-2xl">Curated catalogue across regulated, brand-safe categories.</p>
+        
+        <div class="flex flex-wrap gap-2">
+          <span class="px-4 py-2 bg-white/5 border border-dark-border rounded-full text-gray-400">Finance (non-promissory)</span>
+          <span class="px-4 py-2 bg-white/5 border border-dark-border rounded-full text-gray-400">Utilities & Productivity</span>
+          <span class="px-4 py-2 bg-white/5 border border-dark-border rounded-full text-gray-400">E-commerce & Retail</span>
+          <span class="px-4 py-2 bg-white/5 border border-dark-border rounded-full text-gray-400">Travel & Hospitality</span>
+          <span class="px-4 py-2 bg-white/5 border border-dark-border rounded-full text-gray-400">Education</span>
+          <span class="px-4 py-2 bg-white/5 border border-dark-border rounded-full text-gray-400">Health & Wellness</span>
+          <span class="px-4 py-2 bg-white/5 border border-dark-border rounded-full text-gray-400">B2B SaaS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="py-16" id="contact">
+      <div class="max-w-3xl mx-auto px-4">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-3">Contact</h2>
+        <p class="text-gray-400 mb-8">We respond within one business day. Fields marked * are required.</p>
+
+        <form class="space-y-6">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="block font-semibold mb-2" for="name">Name *</label>
+              <input type="text" id="name" class="w-full px-4 py-3 bg-dark-card border border-dark-border rounded-xl focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition" required>
+            </div>
+            <div>
+              <label class="block font-semibold mb-2" for="email">Business Email *</label>
+              <input type="email" id="email" class="w-full px-4 py-3 bg-dark-card border border-dark-border rounded-xl focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition" required>
+              <p class="text-sm text-gray-500 mt-1">No free-mail providers (e.g., Gmail, Yahoo).</p>
+            </div>
+            <div>
+              <label class="block font-semibold mb-2" for="company">Company *</label>
+              <input type="text" id="company" class="w-full px-4 py-3 bg-dark-card border border-dark-border rounded-xl focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition" required>
+            </div>
+            <div>
+              <label class="block font-semibold mb-2" for="role">Role *</label>
+              <input type="text" id="role" class="w-full px-4 py-3 bg-dark-card border border-dark-border rounded-xl focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition" required>
+            </div>
+          </div>
+          
+          <div>
+            <label class="block font-semibold mb-2" for="message">Message *</label>
+            <textarea id="message" rows="6" class="w-full px-4 py-3 bg-dark-card border border-dark-border rounded-xl focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none transition" required></textarea>
+          </div>
+
+          <div class="space-y-3 p-4 border border-dark-border rounded-xl">
+            <p class="font-semibold text-gray-400">Consents *</p>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" class="mt-1 w-5 h-5 rounded border-dark-border text-brand focus:ring-brand" required>
+              <span>I agree to the <a href="/privacy.html" class="text-brand hover:underline">Privacy Policy</a>.</span>
+            </label>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" class="mt-1 w-5 h-5 rounded border-dark-border text-brand focus:ring-brand" required>
+              <span>I agree to the <a href="/terms.html" class="text-brand hover:underline">Terms of Use</a>.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="w-full md:w-auto px-8 py-3 bg-brand text-brand-dark rounded-xl font-semibold shadow-brand hover:shadow-brand-lg transition-all hover:-translate-y-0.5">
+            Send message
+          </button>
+        </form>
+
+        <address class="mt-12 not-italic text-gray-400">
+          <strong class="text-white">REDWERK DEVELOPMENT LTD</strong><br>
+          Companies House No.: 00000000<br>
+          123 Example Street, London, EC1A 1AA, United Kingdom<br>
+          <a href="mailto:compliance@example.com" class="text-brand hover:underline">compliance@example.com</a>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-dark-border bg-dark-bg2 py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <div class="w-32 h-8 bg-gradient-to-r from-brand to-brand-light rounded flex items-center justify-center font-bold text-brand-dark mb-4">
+            REDWERK
+          </div>
+          <p class="text-gray-400 text-sm">© <span id="year">2025</span> REDWERK DEVELOPMENT LTD</p>
+          <p class="text-gray-400 text-sm">Companies House No.: 00000000</p>
+        </div>
+        
+        <nav aria-label="Legal">
+          <ul class="space-y-2">
+            <li><a href="./privacy.html" class="text-gray-400 hover:text-brand transition">Privacy Policy</a></li>
+            <li><a href="./terms.html" class="text-gray-400 hover:text-brand transition">Terms of Use</a></li>
+            <li><a href="/cookies.html" class="text-gray-400 hover:text-brand transition">Cookies Policy</a></li>
+          </ul>
+        </nav>
+        
+        <nav aria-label="Site">
+          <ul class="space-y-2">
+            <li><a href="#advertisers" class="text-gray-400 hover:text-brand transition">Advertisers</a></li>
+            <li><a href="#publishers" class="text-gray-400 hover:text-brand transition">Publishers</a></li>
+            <li><a href="#verticals" class="text-gray-400 hover:text-brand transition">Verticals</a></li>
+            <li><a href="#contact" class="text-gray-400 hover:text-brand transition">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Banner + Preferences -->
+  <div id="cookie-banner"
+       class="fixed inset-x-0 bottom-0 z-[60] hidden">
+    <div class="mx-auto max-w-4xl m-4 p-4 md:p-6 rounded-2xl border border-dark-border glass-effect">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-2">
+          <h2 class="text-lg font-bold">Cookies</h2>
+          <p class="text-gray-400 text-sm">
+            Мы используем файлы cookie для улучшения работы сайта. 
+            Нажми «Принять все» — и мы включим аналитику/маркетинг; 
+            «Отклонить всё» — оставим только необходимые; 
+            «Настроить» — выбери категории.
+            <a href="/privacy.html" class="text-brand hover:underline">Подробнее</a>
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="cookie-decline"
+                  class="px-4 py-2 rounded-xl border border-dark-border bg-dark-card hover:bg-dark-card/80">
+            Отклонить всё
+          </button>
+          <button id="cookie-settings-open"
+                  class="px-4 py-2 rounded-xl border border-dark-border">
+            Настроить
+          </button>
+          <button id="cookie-accept"
+                  class="px-4 py-2 rounded-xl bg-brand text-brand-dark font-semibold shadow-brand hover:shadow-brand-lg">
+            Принять все
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preferences Modal -->
+  <div id="cookie-modal"
+       class="fixed inset-0 z-[70] hidden items-center justify-center">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div role="dialog" aria-modal="true"
+         class="relative mx-4 max-w-2xl w-full p-6 rounded-2xl border border-dark-border glass-effect">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 class="text-xl font-bold">Настройки cookie</h3>
+          <p class="text-gray-400 text-sm">Выбери, что нам можно использовать.</p>
+        </div>
+        <button id="cookie-settings-close"
+                class="px-3 py-2 rounded-lg border border-dark-border">Закрыть</button>
+      </div>
+
+      <form id="cookie-form" class="mt-6 space-y-4">
+        <!-- Necessary (locked) -->
+        <label class="flex items-start gap-3 p-4 rounded-xl border border-dark-border bg-dark-card/60">
+          <input type="checkbox" checked disabled class="mt-1 w-5 h-5 rounded border-dark-border">
+          <span>
+            <span class="font-semibold">Necessary</span>
+            <span class="block text-sm text-gray-400">
+              Технические cookie для работы сайта (не отключаются).
+            </span>
+          </span>
+        </label>
+
+        <!-- Preferences -->
+        <label class="flex items-start gap-3 p-4 rounded-xl border border-dark-border bg-dark-card/40">
+          <input name="preferences" type="checkbox" class="mt-1 w-5 h-5 rounded border-dark-border">
+          <span>
+            <span class="font-semibold">Preferences</span>
+            <span class="block text-sm text-gray-400">
+              Запоминание выбора языка, интерфейса и т.п.
+            </span>
+          </span>
+        </label>
+
+        <!-- Analytics -->
+        <label class="flex items-start gap-3 p-4 rounded-xl border border-dark-border bg-dark-card/40">
+          <input name="analytics" type="checkbox" class="mt-1 w-5 h-5 rounded border-dark-border">
+          <span>
+            <span class="font-semibold">Analytics</span>
+            <span class="block text-sm text-gray-400">
+              Анонимная статистика (GA4, Plausible, Matomo и др.). Будет включена только при согласии.
+            </span>
+          </span>
+        </label>
+
+        <!-- Marketing -->
+        <label class="flex items-start gap-3 p-4 rounded-xl border border-dark-border bg-dark-card/40">
+          <input name="marketing" type="checkbox" class="mt-1 w-5 h-5 rounded border-dark-border">
+          <span>
+            <span class="font-semibold">Marketing</span>
+            <span class="block text-sm text-gray-400">
+              Пиксели/ретаргетинг и похожие технологии.
+            </span>
+          </span>
+        </label>
+
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button type="button" id="cookie-save"
+                  class="px-5 py-2.5 rounded-xl bg-brand text-brand-dark font-semibold shadow-brand hover:shadow-brand-lg">
+            Сохранить выбор
+          </button>
+          <button type="button" id="cookie-accept-inside"
+                  class="px-5 py-2.5 rounded-xl border border-dark-border">
+            Принять все
+          </button>
+          <button type="button" id="cookie-decline-inside"
+                  class="px-5 py-2.5 rounded-xl border border-dark-border">
+            Отклонить всё
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Inline JS for footer year + mobile drawer -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Footer year
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Mobile drawer elements
+      const toggleBtn = document.getElementById('nav-toggle');
+      const overlay   = document.getElementById('mobile-overlay');
+      const drawer    = document.getElementById('mobile-drawer');
+      const closeBtn  = document.getElementById('mobile-close');
+
+      function openDrawer() {
+        if (!overlay || !drawer) return;
+        overlay.classList.remove('hidden');
+        // allow a tick so overlay paints before transform
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+        toggleBtn?.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeDrawer() {
+        if (!overlay || !drawer) return;
+        drawer.classList.add('translate-x-full');
+        // wait for transition end to hide overlay
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+        toggleBtn?.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      toggleBtn?.addEventListener('click', openDrawer);
+      closeBtn?.addEventListener('click', closeDrawer);
+      overlay?.addEventListener('click', (e) => {
+        if (e.target === overlay) closeDrawer();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !overlay.classList.contains('hidden')) closeDrawer();
+      });
+
+      // Drilldown toggles
+      document.querySelectorAll('[data-dd-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-dd-toggle');
+          const panel = document.querySelector('[data-dd-panel="' + key + '"]');
+          const icon  = document.querySelector('[data-dd-icon="' + key + '"]');
+          if (!panel) return;
+          panel.classList.toggle('hidden');
+          if (icon) icon.classList.toggle('rotate-90');
+        });
+      });
+
+      // Close drawer when a link is clicked (optional)
+      document.querySelectorAll('#mobile-drawer a[href^="#"]').forEach(a => {
+        a.addEventListener('click', closeDrawer);
+      });
+    });
+  </script>
+
+  <!-- Main site JS (cookie banner logic and other scripts) -->
+  <script src="script.js"></script>
+</body>
+</html>
