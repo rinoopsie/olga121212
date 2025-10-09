@@ -1,11 +1,12 @@
 /**
- * REDWERK cookie consent, granular categories
- * - Blocks analytics/marketing until consent
- * - Activates deferred scripts with type="text/plain" and data-cookie-category
- * - Stores consent in localStorage
- * - Optional: respects "Do Not Track"
+ * REDWERK — UI scripts
+ * - Cookie consent (granular)
+ * - Brands "snake marquee"
  */
 
+/* =========================================================
+   Cookie Consent (granular categories)
+   ========================================================= */
 (function () {
   const STORAGE_KEY = 'rwkConsent.v1';
   const DEFAULTS = { necessary: true, preferences: false, analytics: false, marketing: false };
@@ -15,9 +16,9 @@
   const $modal = document.getElementById('cookie-modal');
   const $form = document.getElementById('cookie-form');
 
-  const $openSettings = document.getElementById('cookie-settings-open');
+  const $openSettings  = document.getElementById('cookie-settings-open');
   const $closeSettings = document.getElementById('cookie-settings-close');
-  const $accept = document.getElementById('cookie-accept');
+  const $accept  = document.getElementById('cookie-accept');
   const $decline = document.getElementById('cookie-decline');
 
   const $accept2 = document.getElementById('cookie-accept-inside');
@@ -38,37 +39,45 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       const data = JSON.parse(raw);
-      // Expiry
       if (!data || !data.ts || (Date.now() - data.ts) > ONE_YEAR) return null;
       return data.value;
-    } catch { return null; }
+    } catch (e) {
+      return null;
+    }
   }
 
   function saveConsent(value) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ value, ts: Date.now() }));
-    // Also drop a minimal cookie so server-side can detect (optional)
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ value, ts: Date.now() }));
+    } catch (e) { /* storage may be blocked */ }
+    // Minimal cookie so server-side can detect (optional)
     document.cookie = 'rwk_consent=' + encodeURIComponent(JSON.stringify(value)) +
-      '; Max-Age=' + (ONE_YEAR/1000|0) + '; Path=/; SameSite=Lax';
+      '; Max-Age=' + ((ONE_YEAR / 1000) | 0) + '; Path=/; SameSite=Lax';
   }
 
-  function showBanner() { $banner.classList.remove('hidden'); }
-  function hideBanner() { $banner.classList.add('hidden'); }
-  function openModal() { $modal.classList.remove('hidden'); $modal.classList.add('flex'); }
-  function closeModal() { $modal.classList.add('hidden'); $modal.classList.remove('flex'); }
+  function showBanner() { if ($banner) $banner.classList.remove('hidden'); }
+  function hideBanner() { if ($banner) $banner.classList.add('hidden'); }
+  function openModal()  { if ($modal) { $modal.classList.remove('hidden'); $modal.classList.add('flex'); } }
+  function closeModal() { if ($modal) { $modal.classList.add('hidden'); $modal.classList.remove('flex'); } }
 
   function getFormValues() {
+    if (!$form) return { ...DEFAULTS };
     return {
       necessary: true,
-      preferences: !!$form.querySelector('input[name="preferences"]').checked,
-      analytics: !!$form.querySelector('input[name="analytics"]').checked,
-      marketing: !!$form.querySelector('input[name="marketing"]').checked,
+      preferences: !!$form.querySelector('input[name="preferences"]')?.checked,
+      analytics:   !!$form.querySelector('input[name="analytics"]')?.checked,
+      marketing:   !!$form.querySelector('input[name="marketing"]')?.checked,
     };
   }
 
   function setFormValues(v) {
-    $form.querySelector('input[name="preferences"]').checked = !!v.preferences;
-    $form.querySelector('input[name="analytics"]').checked   = !!v.analytics;
-    $form.querySelector('input[name="marketing"]').checked   = !!v.marketing;
+    if (!$form) return;
+    const pref = $form.querySelector('input[name="preferences"]');
+    const anal = $form.querySelector('input[name="analytics"]');
+    const mkt  = $form.querySelector('input[name="marketing"]');
+    if (pref) pref.checked = !!v.preferences;
+    if (anal) anal.checked = !!v.analytics;
+    if (mkt)  mkt.checked  = !!v.marketing;
   }
 
   // Activate scripts that were deferred until consent:
@@ -77,11 +86,11 @@
     const nodes = document.querySelectorAll('script[type="text/plain"][data-cookie-category="' + category + '"]');
     nodes.forEach(node => {
       const s = document.createElement('script');
-      // Copy attributes except type and data-cookie-category
-      for (const { name, value } of [...node.attributes]) {
-        if (name === 'type' || name === 'data-cookie-category') continue;
+      // Copy attributes except "type" and "data-cookie-category"
+      Array.from(node.attributes).forEach(({ name, value }) => {
+        if (name === 'type' || name === 'data-cookie-category') return;
         s.setAttribute(name, value);
-      }
+      });
       if (node.src) {
         s.src = node.getAttribute('src'); // external deferred
       } else {
@@ -103,7 +112,7 @@
     document.head.appendChild(gtagSrc);
 
     window.dataLayer = window.dataLayer || [];
-    function gtag(){ dataLayer.push(arguments); }
+    function gtag(){ window.dataLayer.push(arguments); }
     window.gtag = gtag;
     gtag('js', new Date());
     gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
@@ -125,14 +134,11 @@
   }
 
   function applyConsent(consent) {
-    // Ensure nothing loads before consent: we rely on either
-    // 1) dynamic loaders (like GA4 above), or
-    // 2) <script type="text/plain" data-cookie-category="..."> for anything else
     enableByCategory(consent);
     document.dispatchEvent(new CustomEvent('rwk:consentApplied', { detail: consent }));
   }
 
-  // Public API (optional)
+  // Public API
   window.RWKConsent = {
     get: () => readConsent() || { ...DEFAULTS },
     set: (value) => { saveConsent(value); applyConsent(value); },
@@ -140,7 +146,6 @@
     revokeAll: () => {
       const v = { ...DEFAULTS, preferences: false, analytics: false, marketing: false };
       saveConsent(v);
-      // (Не активируем ничего; обновляем событием)
       document.dispatchEvent(new CustomEvent('rwk:consentRevoked'));
     }
   };
@@ -157,38 +162,95 @@
   if (!consent) {
     showBanner();
   } else {
-    // синхронизировать UI и включить допустимые категории
     setFormValues(consent);
     applyConsent(consent);
   }
 
-  // UI handlers
-  $openSettings.addEventListener('click', openModal);
-  $closeSettings.addEventListener('click', closeModal);
+  // UI handlers (все — с безопасной проверкой)
+  $openSettings?.addEventListener('click', openModal);
+  $closeSettings?.addEventListener('click', closeModal);
 
-  $accept.addEventListener('click', () => {
+  $accept?.addEventListener('click', () => {
     const v = { necessary: true, preferences: true, analytics: true, marketing: true };
     saveConsent(v); setFormValues(v); applyConsent(v); hideBanner(); closeModal();
   });
 
-  $decline.addEventListener('click', () => {
+  $decline?.addEventListener('click', () => {
     const v = { ...DEFAULTS, preferences: false, analytics: false, marketing: false };
-    saveConsent(v); setFormValues(v); /* не включаем ничего */ hideBanner(); closeModal();
+    saveConsent(v); setFormValues(v); /* не активируем ничего */ hideBanner(); closeModal();
   });
 
-  $accept2.addEventListener('click', () => {
+  $accept2?.addEventListener('click', () => {
     const v = { necessary: true, preferences: true, analytics: true, marketing: true };
     saveConsent(v); setFormValues(v); applyConsent(v); hideBanner(); closeModal();
   });
 
-  $decline2.addEventListener('click', () => {
+  $decline2?.addEventListener('click', () => {
     const v = { ...DEFAULTS, preferences: false, analytics: false, marketing: false };
-    saveConsent(v); setFormValues(v); /* не включаем ничего */ hideBanner(); closeModal();
+    saveConsent(v); setFormValues(v); /* не активируем ничего */ hideBanner(); closeModal();
   });
 
-  $save.addEventListener('click', () => {
+  $save?.addEventListener('click', () => {
     const v = getFormValues();
     saveConsent(v); applyConsent(v); hideBanner(); closeModal();
   });
+})();
 
+
+/* =========================================================
+   Brands Marquee with JS Fallback
+   ========================================================= */
+(function () {
+  document.addEventListener('DOMContentLoaded', function() {
+    const brandsContainer = document.querySelector('.brands-container');
+    
+    if (!brandsContainer) return;
+
+    const scrolls = document.querySelectorAll('.brands-scroll, .brands-scroll-reverse');
+    
+    // Пытаемся применить CSS анимации
+    scrolls.forEach((scroll) => {
+      scroll.style.animation = 'none';
+      
+      setTimeout(() => {
+        if (scroll.classList.contains('brands-scroll-reverse')) {
+          scroll.style.animation = 'brands-scroll-reverse 90s linear infinite';
+        } else {
+          scroll.style.animation = 'brands-scroll 90s linear infinite';
+        }
+      }, 50);
+    });
+    
+    // JS fallback если CSS анимации не сработали
+    setTimeout(() => {
+      const firstScroll = scrolls[0];
+      if (firstScroll && getComputedStyle(firstScroll).animation.includes('none')) {
+        applyJSAnimation();
+      }
+    }, 100);
+
+    function applyJSAnimation() {
+      const scrolls = document.querySelectorAll('.brands-scroll, .brands-scroll-reverse');
+      
+      scrolls.forEach((scroll) => {
+        const isReverse = scroll.classList.contains('brands-scroll-reverse');
+        let position = isReverse ? -50 : 0;
+        
+        function animate() {
+          if (isReverse) {
+            position += 0.033;
+            if (position >= 0) position = -50;
+          } else {
+            position -= 0.033;
+            if (position <= -50) position = 0;
+          }
+          
+          scroll.style.transform = `translateX(${position}%)`;
+          requestAnimationFrame(animate);
+        }
+        
+        animate();
+      });
+    }
+  });
 })();
