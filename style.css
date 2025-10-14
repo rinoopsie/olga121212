@@ -83,3 +83,11 @@
     animation: none !important;
   }
 }
+
+
+.shadow-brand {
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.25); /* red-600 */
+}
+.shadow-brand-lg {
+  box-shadow: 0 10px 26px rgba(220, 38, 38, 0.35);
+}

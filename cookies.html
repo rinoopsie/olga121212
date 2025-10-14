@@ -18,17 +18,22 @@
               light: '#5ae3d1',
               dark: '#00100d'
             },
+            accent: '#7aa2ff',
             dark: {
               bg: '#0b0c10',
               bg2: '#111217',
               card: '#14161d',
               border: '#242733'
             }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
           }
         }
       }
     }
   </script>
+
   
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
@@ -38,22 +43,77 @@
 </head>
 <body class="gradient-bg text-gray-100 font-sans min-h-screen">
   <!-- Header -->
+  <!-- Header -->
   <header class="sticky top-0 z-50 glass-effect border-b border-dark-border">
     <div class="max-w-7xl mx-auto px-4 flex items-center justify-between min-h-16">
-      <a href="/" class="flex items-center" aria-label="REDWERK home">
-        <div class="w-36 h-8 bg-gradient-to-r from-brand to-brand-light rounded flex items-center justify-center font-bold text-brand-dark">
-          REDWERK
-        </div>
-      </a>
+    <a href="/" class="flex items-center" aria-label="REDWERK home">
+      <div class="w-36 h-8 flex items-center justify-center font-bold text-white">
+        <span class="text-red-300 drop-shadow-[0_0_4px_rgba(252,165,165,0.3)]">RED</span>
+        <span class="text-white">WERK</span>
+      </div>
+    </a>
+
+      
+      <nav class="hidden lg:flex items-center gap-2 ml-auto" aria-label="Primary">
         <a href="#advertisers" class="px-3 py-2 rounded-lg hover:bg-white/5 transition">Advertisers</a>
         <a href="#publishers" class="px-3 py-2 rounded-lg hover:bg-white/5 transition">Publishers</a>
         <a href="#brands" class="px-3 py-2 rounded-lg hover:bg-white/5 transition">Brands</a>
-        <a href="#features" class="px-3 py-2 rounded-lg hover:bg-white/5 transition">Why Us</a>
+        <a href="#why-us" class="px-3 py-2 rounded-lg hover:bg-white/5 transition">Why Us</a>
         <a href="#verticals" class="px-3 py-2 rounded-lg hover:bg-white/5 transition">Verticals</a>
-      <a href="./index.html" class="text-sm text-gray-400 hover:text-brand transition">← Back to Home</a>
+        <a href="#contact" class="ml-2 px-5 py-2.5 bg-brand text-brand-dark rounded-xl font-semibold hover:shadow-brand-lg transition-all hover:-translate-y-0.5">
+          Start
+        </a>
+      </nav>
+      
+      <button class="lg:hidden ml-4 px-3 py-2 border border-dark-border rounded-lg" id="nav-toggle" aria-label="Open menu">
+        Menu
+      </button>
     </div>
   </header>
 
+  <!-- Mobile drawer (drilldown) -->
+  <div id="mobile-overlay" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <nav id="mobile-drawer"
+         class="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-dark-bg2 border-l border-dark-border
+                p-5 overflow-y-auto translate-x-full transition-transform duration-300">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-sm uppercase tracking-wide text-gray-400">Menu</span>
+        <button id="mobile-close" class="px-3 py-2 rounded-lg border border-dark-border" aria-label="Close menu">Close</button>
+      </div>
+
+      <ul class="space-y-2">
+        <li><a href="#advertisers" class="block px-3 py-2 rounded-lg hover:bg-white/5">Advertisers</a></li>
+        <li><a href="#publishers"  class="block px-3 py-2 rounded-lg hover:bg-white/5">Publishers</a></li>
+        <li><a href="#brands" class="block px-3 py-2 rounded-lg hover:bg-white/5">Brands</a></li>
+        <li><a href="#why-us" class="block px-3 py-2 rounded-lg hover:bg-white/5">Why Us</a></li>
+        <li><a href="#verticals"   class="block px-3 py-2 rounded-lg hover:bg-white/5">Verticals</a></li>
+        <li class="pt-2">
+          <a href="#contact"
+             class="block text-center px-4 py-2.5 bg-brand text-brand-dark rounded-xl font-semibold shadow-brand hover:shadow-brand-lg">
+            Start
+          </a>
+        </li>
+      </ul>
+
+      <!-- Drilldown example -->
+      <div class="mt-6">
+        <button data-dd-toggle="adv"
+                class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/5">
+          <span class="font-semibold">Advertisers — details</span>
+          <svg class="w-4 h-4 rotate-0 transition-transform" data-dd-icon="adv" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+        <div data-dd-panel="adv" class="hidden pl-3 mt-2 space-y-1">
+          <a href="#advertisers" class="block px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400">Payout models</a>
+          <a href="#advertisers" class="block px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400">Brand safety</a>
+          <a href="#advertisers" class="block px-3 py-2 rounded-lg hover:bg-white/5 text-gray-400">Anti-fraud</a>
+        </div>
+      </div>
+    </nav>
+  </div>
   <main class="py-12 lg:py-16">
     <article class="max-w-4xl mx-auto px-4">
       <div class="mb-8">
@@ -694,15 +754,36 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-dark-border bg-dark-bg2 py-8 mt-16">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <p class="text-gray-400 text-sm">© <span id="year">2025</span> REDWERK DEVELOPMENT LTD. All rights reserved.</p>
-      <nav class="mt-4 flex justify-center gap-6 text-sm flex-wrap" aria-label="Legal">
-        <a href="./privacy.html" class="text-gray-400 hover:text-brand transition">Privacy Policy</a>
-        <a href="./terms.html" class="text-brand hover:underline">Terms of Use</a>
-        <a href="./cookies.html" class="text-gray-400 hover:text-brand transition">Cookies Policy</a>
-        <a href="/" class="text-gray-400 hover:text-brand transition">Home</a>
-      </nav>
+  <!-- Footer -->
+  <footer class="border-t border-dark-border bg-dark-bg2 py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <div class="w-32 h-8  from-brand to-brand-light rounded flex items-center justify-center font-bold text-brand-dark mb-4">
+        <span class="text-red-300 drop-shadow-[0_0_4px_rgba(252,165,165,0.3)]">RED</span>
+        <span class="text-white">WERK</span>
+          </div>
+          <p class="text-gray-400 text-sm">© <span id="year">2025</span> REDWERK DEVELOPMENT LTD</p>
+          <p class="text-gray-400 text-sm">Companies House No.: 00000000</p>
+        </div>
+        
+        <nav aria-label="Legal">
+          <ul class="space-y-2">
+            <li><a href="./privacy.html" class="text-gray-400 hover:text-brand transition">Privacy Policy</a></li>
+            <li><a href="./terms.html" class="text-gray-400 hover:text-brand transition">Terms of Use</a></li>
+            <li><a href="/cookies.html" class="text-gray-400 hover:text-brand transition">Cookies Policy</a></li>
+          </ul>
+        </nav>
+        
+        <nav aria-label="Site">
+          <ul class="space-y-2">
+            <li><a href="#advertisers" class="text-gray-400 hover:text-brand transition">Advertisers</a></li>
+            <li><a href="#publishers" class="text-gray-400 hover:text-brand transition">Publishers</a></li>
+            <li><a href="#verticals" class="text-gray-400 hover:text-brand transition">Verticals</a></li>
+            <li><a href="mailto:lv@redwerkdev.com?subject=Partnership Inquiry&body=Hello REDWERK team,%0D%0A%0D%0AI would like to discuss potential collaboration.%0D%0A%0D%0ABest regards," class="text-gray-400 hover:text-brand transition">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </footer>
 
