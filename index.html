@@ -709,116 +709,117 @@
     </div>
   </footer>
 
-  <!-- Cookie Banner + Preferences -->
-  <div id="cookie-banner"
-       class="fixed inset-x-0 bottom-0 z-[60] hidden">
-    <div class="mx-auto max-w-4xl m-4 p-4 md:p-6 rounded-2xl border border-dark-border glass-effect">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="space-y-2">
-          <h2 class="text-lg font-bold">Cookies</h2>
-          <p class="text-gray-400 text-sm">
-            Мы используем файлы cookie для улучшения работы сайта. 
-            Нажми «Принять все» — и мы включим аналитику/маркетинг; 
-            «Отклонить всё» — оставим только необходимые; 
-            «Настроить» — выбери категории.
-            <a href="/privacy.html" class="text-brand hover:underline">Подробнее</a>
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="cookie-decline"
-                  class="px-4 py-2 rounded-xl border border-dark-border bg-dark-card hover:bg-dark-card/80">
-            Отклонить всё
-          </button>
-          <button id="cookie-settings-open"
-                  class="px-4 py-2 rounded-xl border border-dark-border">
-            Настроить
-          </button>
-          <button id="cookie-accept"
-                  class="px-4 py-2 rounded-xl bg-brand text-brand-dark font-semibold shadow-brand hover:shadow-brand-lg">
-            Принять все
-          </button>
-        </div>
+<!-- Cookie Banner + Preferences -->
+<div id="cookie-banner"
+     class="fixed inset-x-0 bottom-0 z-[60] hidden">
+  <div class="mx-auto max-w-4xl m-4 p-4 md:p-6 rounded-2xl border border-dark-border glass-effect">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="space-y-2">
+        <h2 class="text-lg font-bold">Cookies</h2>
+        <p class="text-gray-400 text-sm">
+          We use cookies to improve your experience on this website.  
+          Click “Accept all” to enable analytics and marketing cookies;  
+          “Reject all” to keep only essential cookies;  
+          or “Customize” to select categories manually.  
+          <a href="/privacy.html" class="text-brand hover:underline">Learn more</a>
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="cookie-decline"
+                class="px-4 py-2 rounded-xl border border-dark-border bg-dark-card hover:bg-dark-card/80">
+          Reject all
+        </button>
+        <button id="cookie-settings-open"
+                class="px-4 py-2 rounded-xl border border-dark-border">
+          Customize
+        </button>
+        <button id="cookie-accept"
+                class="px-4 py-2 rounded-xl bg-brand text-brand-dark font-semibold shadow-brand hover:shadow-brand-lg">
+          Accept all
+        </button>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- Preferences Modal -->
-  <div id="cookie-modal"
-       class="fixed inset-0 z-[70] hidden items-center justify-center">
-    <div class="absolute inset-0 bg-black/60"></div>
-    <div role="dialog" aria-modal="true"
-         class="relative mx-4 max-w-2xl w-full p-6 rounded-2xl border border-dark-border glass-effect">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <h3 class="text-xl font-bold">Настройки cookie</h3>
-          <p class="text-gray-400 text-sm">Выбери, что нам можно использовать.</p>
-        </div>
-        <button id="cookie-settings-close"
-                class="px-3 py-2 rounded-lg border border-dark-border">Закрыть</button>
+<!-- Preferences Modal -->
+<div id="cookie-modal"
+     class="fixed inset-0 z-[70] hidden items-center justify-center">
+  <div class="absolute inset-0 bg-black/60"></div>
+  <div role="dialog" aria-modal="true"
+       class="relative mx-4 max-w-2xl w-full p-6 rounded-2xl border border-dark-border glass-effect">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h3 class="text-xl font-bold">Cookie settings</h3>
+        <p class="text-gray-400 text-sm">Choose which cookies we can use.</p>
       </div>
-
-      <form id="cookie-form" class="mt-6 space-y-4">
-        <!-- Necessary (locked) -->
-        <label class="flex items-start gap-3 p-4 rounded-xl border border-dark-border bg-dark-card/60">
-          <input type="checkbox" checked disabled class="mt-1 w-5 h-5 rounded border-dark-border">
-          <span>
-            <span class="font-semibold">Necessary</span>
-            <span class="block text-sm text-gray-400">
-              Технические cookie для работы сайта (не отключаются).
-            </span>
-          </span>
-        </label>
-
-        <!-- Preferences -->
-        <label class="flex items-start gap-3 p-4 rounded-xl border border-dark-border bg-dark-card/40">
-          <input name="preferences" type="checkbox" class="mt-1 w-5 h-5 rounded border-dark-border">
-          <span>
-            <span class="font-semibold">Preferences</span>
-            <span class="block text-sm text-gray-400">
-              Запоминание выбора языка, интерфейса и т.п.
-            </span>
-          </span>
-        </label>
-
-        <!-- Analytics -->
-        <label class="flex items-start gap-3 p-4 rounded-xl border border-dark-border bg-dark-card/40">
-          <input name="analytics" type="checkbox" class="mt-1 w-5 h-5 rounded border-dark-border">
-          <span>
-            <span class="font-semibold">Analytics</span>
-            <span class="block text-sm text-gray-400">
-              Анонимная статистика (GA4, Plausible, Matomo и др.). Будет включена только при согласии.
-            </span>
-          </span>
-        </label>
-
-        <!-- Marketing -->
-        <label class="flex items-start gap-3 p-4 rounded-xl border border-dark-border bg-dark-card/40">
-          <input name="marketing" type="checkbox" class="mt-1 w-5 h-5 rounded border-dark-border">
-          <span>
-            <span class="font-semibold">Marketing</span>
-            <span class="block text-sm text-gray-400">
-              Пиксели/ретаргетинг и похожие технологии.
-            </span>
-          </span>
-        </label>
-
-        <div class="flex flex-wrap gap-2 pt-2">
-          <button type="button" id="cookie-save"
-                  class="px-5 py-2.5 rounded-xl bg-brand text-brand-dark font-semibold shadow-brand hover:shadow-brand-lg">
-            Сохранить выбор
-          </button>
-          <button type="button" id="cookie-accept-inside"
-                  class="px-5 py-2.5 rounded-xl border border-dark-border">
-            Принять все
-          </button>
-          <button type="button" id="cookie-decline-inside"
-                  class="px-5 py-2.5 rounded-xl border border-dark-border">
-            Отклонить всё
-          </button>
-        </div>
-      </form>
+      <button id="cookie-settings-close"
+              class="px-3 py-2 rounded-lg border border-dark-border">Close</button>
     </div>
+
+    <form id="cookie-form" class="mt-6 space-y-4">
+      <!-- Necessary (locked) -->
+      <label class="flex items-start gap-3 p-4 rounded-xl border border-dark-border bg-dark-card/60">
+        <input type="checkbox" checked disabled class="mt-1 w-5 h-5 rounded border-dark-border">
+        <span>
+          <span class="font-semibold">Necessary</span>
+          <span class="block text-sm text-gray-400">
+            Technical cookies required for website operation (cannot be disabled).
+          </span>
+        </span>
+      </label>
+
+      <!-- Preferences -->
+      <label class="flex items-start gap-3 p-4 rounded-xl border border-dark-border bg-dark-card/40">
+        <input name="preferences" type="checkbox" class="mt-1 w-5 h-5 rounded border-dark-border">
+        <span>
+          <span class="font-semibold">Preferences</span>
+          <span class="block text-sm text-gray-400">
+            Remember your language, interface, and layout settings.
+          </span>
+        </span>
+      </label>
+
+      <!-- Analytics -->
+      <label class="flex items-start gap-3 p-4 rounded-xl border border-dark-border bg-dark-card/40">
+        <input name="analytics" type="checkbox" class="mt-1 w-5 h-5 rounded border-dark-border">
+        <span>
+          <span class="font-semibold">Analytics</span>
+          <span class="block text-sm text-gray-400">
+            Anonymous statistics (GA4, Plausible, Matomo, etc.). Enabled only with your consent.
+          </span>
+        </span>
+      </label>
+
+      <!-- Marketing -->
+      <label class="flex items-start gap-3 p-4 rounded-xl border border-dark-border bg-dark-card/40">
+        <input name="marketing" type="checkbox" class="mt-1 w-5 h-5 rounded border-dark-border">
+        <span>
+          <span class="font-semibold">Marketing</span>
+          <span class="block text-sm text-gray-400">
+            Pixels, retargeting, and similar marketing technologies.
+          </span>
+        </span>
+      </label>
+
+      <div class="flex flex-wrap gap-2 pt-2">
+        <button type="button" id="cookie-save"
+                class="px-5 py-2.5 rounded-xl bg-brand text-brand-dark font-semibold shadow-brand hover:shadow-brand-lg">
+          Save selection
+        </button>
+        <button type="button" id="cookie-accept-inside"
+                class="px-5 py-2.5 rounded-xl border border-dark-border">
+          Accept all
+        </button>
+        <button type="button" id="cookie-decline-inside"
+                class="px-5 py-2.5 rounded-xl border border-dark-border">
+          Reject all
+        </button>
+      </div>
+    </form>
   </div>
+</div>
+
 
 
   <!-- Inline JS for footer year + mobile drawer -->
